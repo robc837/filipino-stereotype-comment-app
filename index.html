@@ -126,7 +126,7 @@ dialog::backdrop{background:#000a}dialog h2{margin:0 0 6px;font-size:22px;line-h
     <circle cx="520" cy="335" r="120" fill="url(#glow)"/><circle cx="973" cy="355" r="120" fill="url(#glow)"/><ellipse cx="520" cy="672" rx="130" ry="26" fill="url(#glow)"/><ellipse cx="973" cy="712" rx="130" ry="26" fill="url(#glow)"/>
   </g>
 </svg>
-<svg id="stage" viewBox="0 -15 600 735" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A cartoon Filipino uncle with a shaved head, a moustache, a white vest, a gold chain, basketball shorts and flip-flops, standing on a big weighing scale" style="overflow:visible">
+<svg id="stage" viewBox="0 -15 600 735" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A cartoon Filipino uncle with a shaved head, a moustache, tribal tattoo sleeves, a white vest, a gold chain, basketball shorts and flip-flops, standing on a big weighing scale" style="overflow:visible">
   <ellipse cx="300" cy="706" rx="240" ry="14" fill="#b8976c"/>
   <g id="hole" style="display:none"><path d="M70 700l30-16 34 8 40-16 60 8 66-12 64 10 58-8 46 16 40-4 26 16-34 18H104z" fill="#8a7a66" stroke="#260a12" stroke-width="6" stroke-linejoin="round"/><ellipse cx="300" cy="704" rx="190" ry="15" fill="#1b9ccc"/><path d="M170 700h60M330 709h80M250 707h30" stroke="#bff0f7" stroke-width="4" stroke-linecap="round"/></g>
   <clipPath id="above"><path d="M-900-900H1500V704H490a190 15 0 0 1-380 0H-900z"/></clipPath>
@@ -284,6 +284,17 @@ const boots=(x,skin)=>`<g stroke="${INK}" stroke-width="5" stroke-linejoin="roun
 const WATCH=['#e0a31a','#ffc61a','#fff6dc','#fff6dc','#ffc61a','#e0a31a'];
 const watch=(at,a,b,w)=>{const pt=t=>at(t).map(P).join(' '),st=(b-a)/6,g=(x,y,c,k)=>`<path d="M${pt(x)}L${pt((x+y)/2)}L${pt(y)}" stroke="${c}" stroke-width="${P(k)}"/>`;
   return `<g fill="none">${g(a-st*.45,b+st*.45,INK,w+9)}${WATCH.map((c,i)=>g(a+i*st,a+(i+1)*st+(i<5?st*.15:0),c,w)).join('')}</g>`};
+// tattoo sleeves in the style of batok, the hand-tapped tattoos of the Cordillera: bands, spearheads, a sun and zigzags.
+// pt(t,o) gives a point on the arm: t runs from shoulder to hand, o from one edge (-1) to the other (1)
+const TAT='#15263a';
+function sleeve(pt,end){
+  const q=(t,o)=>pt(t,o).map(P).join(' '),poly=a=>`M${a.map(x=>q(...x)).join('L')}z`,band=(a,b)=>poly([[a,-1],[a,0],[a,1],[b,1],[b,0],[b,-1]]),
+    spears=(a,b)=>[-1,-1/3,1/3].map(o=>poly([[a,o],[a,o+2/3],[b,o+1/3]])).join(''),zig=(a,b)=>'M'+[-1,-.6,-.2,.2,.6,1].map((o,i)=>q(i%2?b:a,o)).join('L');
+  let f=band(.08,.14)+spears(.16,.25)+band(.27,.295)+band(.47,.495)+spears(.62,.52)+band(.64,.67),s='';
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;s+=`M${q(.382+.035*Math.cos(a),.42*Math.sin(a))}L${q(.382+.068*Math.cos(a),.82*Math.sin(a))}`}
+  f+=`M${[...Array(10)].map((_,i)=>q(.382+.026*Math.cos(i*Math.PI/5),.32*Math.sin(i*Math.PI/5))).join('L')}z`;
+  if(end>.7){s+=zig(.69,.74)+zig(.725,.775);f+=spears(.79,.86)+band(.875,.9)}
+  return `<g opacity=".88"><path d="${f}" fill="${TAT}"/><path d="${s}" fill="none" stroke="${TAT}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>`}
 let rounds=0,freeze=0,ring=0,bpx=0,bpt='',hot2=4,songN=Math.floor(Math.random()*8),said=0,look=0,up=0,sad=0,game=null,night=false,wob=0,cross=0,strand=null;
 function man(v,mouth,T){
   const f=clamp(v,0,1.15),s=clamp(-v,0,1),br=calm?0:Math.sin(T*2.4)*2;
@@ -293,11 +304,13 @@ function man(v,mouth,T){
   const hx=92+185*f-14*s+up*(40-60*f),hh=(412-84*f)*(1-up)+(150+20*f)*up,wave=calm?0:Math.sin(T*3)*(3+10*f);
   const arm=[-1,1].map(k=>`M${P(300+k*(sh-10))} 285Q${P(300+k*(hx*.9+12*f))} ${P(310+10*f)} ${P(300+k*hx)} ${P(hh+k*wave)}`).join('');
   const onArm=t=>{const u=1-t,x0=sh-10,x1=hx*.9+12*f,y1=310+10*f,y2=hh+wave;return[300+u*u*x0+2*u*t*x1+t*t*hx,u*u*285+2*u*t*y1+t*t*y2]};
+  const inkOn=k=>(t,o)=>{const u=1-t,x0=sh-10,x1=hx*.9+12*f,y1=310+10*f,y2=hh+k*wave,dx=2*u*(x1-x0)+2*t*(hx-x1),dy=2*u*(y1-285)+2*t*(y2-y1),L=Math.hypot(dx,dy)||1,w=o*(at/2-.5);
+    return[300+k*(u*u*x0+2*u*t*x1+t*t*hx-dy/L*w),u*u*285+2*u*t*y1+t*t*y2+dx/L*w]};
   const leg=[-1,1].map(k=>`M${P(300+k*lx)} 455L${P(300+k*lx)} 560`).join(''),thigh=[-1,1].map(k=>`M${P(300+k*lx*.7)} 455L${P(300+k*(lx+2))} 505`).join('');
   const hem=476-66*f,cut=`M0 200H600V${P(hem-26*f)}Q300 ${P(hem+40*f)} 0 ${P(hem-26*f)}z`;
   const head=blob([[0,122],[47,142],[66+10*f-5*s,190],[52+47*f-13*s,234+14*f],[0,258+23*f]]);
   const er=67+12*f-5*s,dr=tip>.25,mad=cross>0&&!dr,worry=(f>.62&&!up||sad>0)&&!dr&&!mad?1:0,sway=calm?0:Math.sin(T*3)*3,my=238+4*f;
-  return `${limb(arm,at,skin)}${watch(onArm,.7,.84,at+5)}${limb(leg,lt,skin)}${boots(lx,skin)}${limb(thigh,Math.max(lt+14,34),NAVY)}
+  return `${limb(arm,at,skin)}${[-1,1].map(k=>sleeve(inkOn(k),k<0?.9:.67)).join('')}${watch(onArm,.7,.84,at+5)}${limb(leg,lt,skin)}${boots(lx,skin)}${limb(thigh,Math.max(lt+14,34),NAVY)}
   <path d="${body}" fill="${skin}" stroke="${INK}" stroke-width="6"/>
   <clipPath id="cb"><path d="${body}"/></clipPath><clipPath id="ch"><path d="${cut}"/></clipPath>
   <g clip-path="url(#cb)">
@@ -522,7 +535,7 @@ function frame(now){
   if(jolt>0&&!calm){gy-=Math.abs(Math.sin(T*26))*7;ry+=rnd(-2.5,2.5)}
   $('rig').setAttribute('transform',`translate(${jolt>0&&!calm?P(rnd(-3,3)):0} ${P(mode==='gone'&&end==='sink'?2000:ry)})`);
   $('guy').setAttribute('transform',`translate(${P(gx)} ${P(gy)}) rotate(${gr.toFixed(2)} 300 ${stay[mode]?380:588}) translate(300 380) scale(${gs.toFixed(3)}) translate(-300 -380)`);
-  $('arm').innerHTML=mode==='gone'&&end==='sink'||mode==='swim'&&mt>1.1&&mt<2.4?`<g clip-path="url(#above)"><g transform="translate(300 ${P(706+Math.max(0,1-(mode==='swim'?mt-1.1:mt)*(mode==='swim'?4:1.6))*130)}) rotate(${calm?0:P(Math.sin(T*7)*14)})">${limb('M0 60L0-70M0-70l-16-26M0-72l-4-34M0-70l14-30',18,'#d09466')}${limb('M0-34L0-26',20,GOLD)}<g transform="translate(4 -106)">${foodBit(1,74)}</g></g></g>`:'';
+  $('arm').innerHTML=mode==='gone'&&end==='sink'||mode==='swim'&&mt>1.1&&mt<2.4?`<g clip-path="url(#above)"><g transform="translate(300 ${P(706+Math.max(0,1-(mode==='swim'?mt-1.1:mt)*(mode==='swim'?4:1.6))*130)}) rotate(${calm?0:P(Math.sin(T*7)*14)})">${limb('M0 60L0-70M0-70l-16-26M0-72l-4-34M0-70l14-30',18,'#d09466')}${sleeve((t,o)=>[o*8.5,84-128*t],.67)}${limb('M0-34L0-26',20,GOLD)}<g transform="translate(4 -106)">${foodBit(1,74)}</g></g></g>`:'';
   $('guy').innerHTML=mode==='bones'?bones(T):mode==='gone'?end!=='boom'?'':boots(79)+(calm?'':[221,379].map((x,i)=>{const p=(T*.7+i*.5)%1;return`<circle cx="${P(x+Math.sin(p*9)*8)}" cy="${P(550-p*90)}" r="${P(6+p*14)}" fill="#fff" opacity="${P((1-p)*.8)}"/>`}).join('')):man(v,mouth,T);
   $('needle').setAttribute('transform',`rotate(${P(mode==='fly'||mode==='float'||mode==='gone'&&end!=='boom'?-84:mode==='gone'?88+Math.sin(T*30)*(calm?0:3):clamp(v,-1.05,1.1)*80)} 300 704)`);
   for(const b of bits.slice()){
