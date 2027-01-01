@@ -1,7 +1,7 @@
 import json,re,numpy as np,soundfile as sf
 from kokoro_onnx import Kokoro
 k=Kokoro('kokoro-v1.0.onnx','voices-v1.0.bin')
-PH={'putangina':'pˈutɑŋ inˈɑ','tangina':'tɑŋinˈɑ','gago':'ɡˈɑɡo','susmaryosep':'sˌusmɑɹjˈosɛp','aynako':'ˈaɪ nɑkˈo','lumpia':'lumpjˈɑ','lechon':'lɛtʃˈon','balut':'bɑlˈut','pancit':'pɑnsˈit','tito':'tˈito','tita':'tˈitɑ','sarap':'sɑɹˈɑp','bahala':'bɑhˈɑlɑ nˈɑ','pare':'pˈɑɹɛ','halohalo':'hˈɑlo hˈɑlo','lambanog':'lˌɑmbɑnˈoɡ','videoke':'vˌɪdiˈoʊki','adobo':'ɑdˈobo','tsinelas':'tʃinˈɛlɑs','barangay':'bˌɑɹɑŋɡˈaɪ'}
+PH={'santonino':'sˈanto nˈinjo','ube':'ˈubɛ','putangina':'pˈutɑŋ inˈɑ','tangina':'tɑŋinˈɑ','gago':'ɡˈɑɡo','susmaryosep':'sˌusmɑɹjˈosɛp','aynako':'ˈaɪ nɑkˈo','lumpia':'lumpjˈɑ','lechon':'lɛtʃˈon','balut':'bɑlˈut','pancit':'pɑnsˈit','tito':'tˈito','tita':'tˈitɑ','sarap':'sɑɹˈɑp','bahala':'bɑhˈɑlɑ nˈɑ','pare':'pˈɑɹɛ','halohalo':'hˈɑlo hˈɑlo','lambanog':'lˌɑmbɑnˈoɡ','videoke':'vˌɪdiˈoʊki','adobo':'ɑdˈobo','tsinelas':'tʃinˈɛlɑs','barangay':'bˌɑɹɑŋɡˈaɪ'}
 L='''thin1|I'm fucking starving.
 thin2|Where's my rice?
 thin3|My mother would cry. Feed me.
@@ -103,7 +103,19 @@ won2|Perfect score! Drinks for everybody!
 night1|The night is young. My liver is not.
 night2|Who's got the microphone?
 night3|Just one beer. Said nobody, ever.
-night4|My wife thinks I'm at church.'''
+night4|My wife thinks I'm at church.
+norm7|It's not stealing. They live in Canada.
+norm8|My cousin's house? No. My house.
+norm9|{santonino}, forgive me. But look at that pork.
+halohalo3|{ube}! Purple is a vegetable.
+halohalo4|Put {ube} on it. Put {ube} on everything.
+drunk6|I sold my brother's land. Don't tell my brother.
+drunk7|The {santonino} is looking at me funny.
+poke9|Who sent you? Is it about the land title?
+fuse5|{santonino}, save me!
+night5|Party at my house. Okay, my cousin's house.
+back4|I'm alive! And I'm keeping the house.
+zap7|Take the rice. But don't touch my {ube}.'''
 L=L.replace('That machine is racist.','Who the fuck programmed this?')
 # Filipino English: tapped r, five pure vowels, d and t for th, s for z, every vowel given its full value
 ACCENT=[('wˈɜːɹ','wˈoɹ'),('wˈɜː','wˈoɾ'),('ʌʔn','ʌton'),('ʔn','ten'),('ɾ','t'),('ɡˌənə','ɡˌana'),('ɚɹ','ɛɾ'),('ɚ','ɛɾ'),('ɜːɹ','ɛɾ'),('ɜː','ɛɾ'),('ɝ','ɛɾ'),('eɪ','ɛi'),('aɪ','ai'),('ɔɪ','oi'),('oʊ','o'),('aʊ','au'),
