@@ -1,7 +1,7 @@
 import json,re,numpy as np,soundfile as sf
 from kokoro_onnx import Kokoro
 k=Kokoro('kokoro-v1.0.onnx','voices-v1.0.bin')
-PH={'chicharron':'tʃˌitʃaɹˈon','sisig':'sˈisiɡ','tanduay':'tˈandwai','santonino':'sˈanto nˈinjo','ube':'ˈubɛ','putangina':'pˈutɑŋ inˈɑ','tangina':'tɑŋinˈɑ','gago':'ɡˈɑɡo','susmaryosep':'sˌusmɑɹjˈosɛp','aynako':'ˈaɪ nɑkˈo','lumpia':'lumpjˈɑ','lechon':'lɛtʃˈon','balut':'bɑlˈut','pancit':'pɑnsˈit','tito':'tˈito','tita':'tˈitɑ','sarap':'sɑɹˈɑp','bahala':'bɑhˈɑlɑ nˈɑ','pare':'pˈɑɹɛ','halohalo':'hˈɑlo hˈɑlo','lambanog':'lˌɑmbɑnˈoɡ','videoke':'vˌɪdiˈoʊki','adobo':'ɑdˈobo','tsinelas':'tʃinˈɛlɑs','barangay':'bˌɑɹɑŋɡˈaɪ'}
+PH={'anak':'ɑnˈɑk','chicharron':'tʃˌitʃaɹˈon','sisig':'sˈisiɡ','tanduay':'tˈandwai','santonino':'sˈanto nˈinjo','ube':'ˈubɛ','putangina':'pˈutɑŋ inˈɑ','tangina':'tɑŋinˈɑ','gago':'ɡˈɑɡo','susmaryosep':'sˌusmɑɹjˈosɛp','aynako':'ˈaɪ nɑkˈo','lumpia':'lumpjˈɑ','lechon':'lɛtʃˈon','balut':'bɑlˈut','pancit':'pɑnsˈit','tito':'tˈito','tita':'tˈitɑ','sarap':'sɑɹˈɑp','bahala':'bɑhˈɑlɑ nˈɑ','pare':'pˈɑɹɛ','halohalo':'hˈɑlo hˈɑlo','lambanog':'lˌɑmbɑnˈoɡ','videoke':'vˌɪdiˈoʊki','adobo':'ɑdˈobo','tsinelas':'tʃinˈɛlɑs','barangay':'bˌɑɹɑŋɡˈaɪ'}
 L='''thin1|I'm fucking starving.
 thin2|Where's my rice?
 thin3|My mother would cry. Feed me.
@@ -125,7 +125,19 @@ sisig|Where is the {sisig}?
 sizzle1|Listen to that sizzle. Beautiful.
 sizzle2|Pig face. My favourite fucking face.
 crackle1|Crunchy! Like my knees.
-crackle2|Where's the fucking vinegar?'''
+crackle2|Where's the fucking vinegar?
+pare1|{pare}, pass the {tanduay}!
+pare2|{pare}, pass the ice!
+pare3|{pare}, pass the San Miguel!
+pare4|{pare}, pass the fucking vinegar!
+pare5|{pare}, pass the microphone!
+anak1|{anak}, pass the rice!
+anak2|{anak}, pass the remote. And my slippers.
+anak3|{anak}, pass the {lumpia}!
+anak4|{anak}, pass the electric fan!
+anak5|{anak}, pass the {lechon}. The skin!
+anak6|{anak}, pass my blood pressure tablets.
+anak7|{anak}, pass the foil. I'm taking this home.'''
 L=L.replace('That machine is racist.','Who the fuck programmed this?')
 # Filipino English: tapped r, five pure vowels, d and t for th, s for z, every vowel given its full value
 ACCENT=[('wˈɜːɹ','wˈoɹ'),('wˈɜː','wˈoɾ'),('ʌʔn','ʌton'),('ʔn','ten'),('ɾ','t'),('ɡˌənə','ɡˌana'),('ɚɹ','ɛɾ'),('ɚ','ɛɾ'),('ɜːɹ','ɛɾ'),('ɜː','ɛɾ'),('ɝ','ɛɾ'),('eɪ','ɛi'),('aɪ','ai'),('ɔɪ','oi'),('oʊ','o'),('aʊ','au'),
