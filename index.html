@@ -126,7 +126,7 @@ dialog::backdrop{background:#000a}dialog h2{margin:0 0 6px;font-size:22px;line-h
     <circle cx="520" cy="335" r="120" fill="url(#glow)"/><circle cx="973" cy="355" r="120" fill="url(#glow)"/><ellipse cx="520" cy="672" rx="130" ry="26" fill="url(#glow)"/><ellipse cx="973" cy="712" rx="130" ry="26" fill="url(#glow)"/>
   </g>
 </svg>
-<svg id="stage" viewBox="0 -15 600 735" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A cartoon Filipino uncle with swept-up black hair, a moustache, a white vest, a gold chain, basketball shorts and flip-flops, standing on a big weighing scale" style="overflow:visible">
+<svg id="stage" viewBox="0 -15 600 735" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A cartoon Filipino uncle with a shaved head, a moustache, a white vest, a gold chain, basketball shorts and flip-flops, standing on a big weighing scale" style="overflow:visible">
   <ellipse cx="300" cy="706" rx="240" ry="14" fill="#b8976c"/>
   <g id="hole" style="display:none"><path d="M70 700l30-16 34 8 40-16 60 8 66-12 64 10 58-8 46 16 40-4 26 16-34 18H104z" fill="#8a7a66" stroke="#260a12" stroke-width="6" stroke-linejoin="round"/><ellipse cx="300" cy="704" rx="190" ry="15" fill="#1b9ccc"/><path d="M170 700h60M330 709h80M250 707h30" stroke="#bff0f7" stroke-width="4" stroke-linecap="round"/></g>
   <clipPath id="above"><path d="M-900-900H1500V704H490a190 15 0 0 1-380 0H-900z"/></clipPath>
@@ -274,7 +274,8 @@ function blob(r,cy=0){ // smooth closed shape mirrored from right-hand points
 const mix=(a,b,t)=>`rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t))})`;
 const limb=(ds,w,c)=>`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${ds}" stroke="${INK}" stroke-width="${P(w+9)}"/><path d="${ds}" stroke="${c}" stroke-width="${P(w)}"/></g>`;
 const NAVY='#1f48b8',GOLD='#ffc61a';
-const hair=k=>`<path transform="translate(300 0) scale(${k.toFixed(3)} 1) translate(-300 0)" fill="#1d1416" stroke="${INK}" stroke-width="5" stroke-linejoin="round" d="M232 196C214 150 226 112 268 108Q300 84 338 100Q386 108 368 196L357 193Q358 168 348 152Q326 160 306 146Q282 160 256 154Q244 168 243 193z"/><path transform="translate(300 0) scale(${k.toFixed(3)} 1) translate(-300 0)" fill="none" stroke="#5a464c" stroke-width="4" stroke-linecap="round" d="M258 132q16-18 40-16M318 114q20 2 28 18"/>`;
+// shaved head: a shadow of stubble and a good shine
+const scalp=k=>`<g transform="translate(300 0) scale(${k.toFixed(3)} 1) translate(-300 0)"><path fill="#1d1416" opacity=".17" d="M237 184C236 150 262 125 300 125S364 150 363 184Q352 153 300 151Q248 153 237 184z"/><path fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75" d="M262 147q9-10 23-13M251 160l1-2"/></g>`;
 const badge=`<g stroke="${INK}" stroke-width="3"><circle r="13" fill="${GOLD}"/><path fill="#fff3b0" d="M0-8l2.400 5.500 6 .5-4.500 4 1.400 6L0 5l-5.300 3 1.400-6-4.500-4 6-.5z" stroke-width="1.500"/></g>`;
 const shirt=`<path d="M-44-60h18Q-22-26 0-26T26-60H44Q42-26 62-14V66H-62V-14Q-42-26-44-60z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-26-60Q-22-26 0-26T26-60M-59 58H59" fill="none" stroke="#d9dde2" stroke-width="5"/>`;
 // flip-flops, with feet in them if a skin colour is given
@@ -314,7 +315,7 @@ function man(v,mouth,T){
     <g fill="#f0745c" opacity=".55"><circle cx="${P(262-26*f)}" cy="216" r="${P(10+14*f-5*s)}"/><circle cx="${P(338+26*f)}" cy="216" r="${P(10+14*f-5*s)}"/></g>
     ${f>.3?`<path d="M${P(300-40*f-14)} ${P(258+10*f)}Q300 ${P(276+14*f)} ${P(314+40*f)} ${P(258+10*f)}" fill="none" stroke="${shade}" stroke-width="5" stroke-linecap="round"/>`:''}
     ${s>.4?`<path d="M262 212q12 10 6 26M338 212q-12 10-6 26" fill="none" stroke="${INK}" stroke-width="4" opacity="${P(s)}"/>`:''}
-    ${hair((66+10*f-5*s)/66)}<g fill="#fff" stroke="${INK}" stroke-width="4"><ellipse cx="277" cy="185" rx="14" ry="16"/><ellipse cx="323" cy="185" rx="14" ry="16"/></g>
+    ${scalp((66+10*f-5*s)/66)}<g fill="#fff" stroke="${INK}" stroke-width="4"><ellipse cx="277" cy="185" rx="14" ry="16"/><ellipse cx="323" cy="185" rx="14" ry="16"/></g>
     <g fill="${INK}"><circle cx="${P(277+(dr?5+sway:look*5))}" cy="${dr?192:worry?182:187}" r="${worry?5:7}"/><circle cx="${P(323+(dr?-4+sway:look*5))}" cy="${dr?190:worry?182:187}" r="${worry?5:7}"/></g>
     ${dr?`<g fill="${shade}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"><path d="M263 187A14 17 0 0 1 291 184z"/><path d="M309 181A14 17 0 0 1 337 187z"/></g>`:''}
     <path d="${mad?'M256 150L288 163M344 150L312 163':worry||s>.7?'M258 158L284 148M342 158L316 148':'M258 154q12-9 26-2M342 154q-12-9-26-2'}" fill="none" stroke="#1d1416" stroke-width="7" stroke-linecap="round"/>
@@ -332,7 +333,7 @@ function bones(T){
   ${limb('M250 284L350 284',9,W)}<path d="M262 424q38 18 76 0 8 32-20 36-18-14-36 0-28-4-20-36z" fill="${W}" stroke="${INK}" stroke-width="5"/>${arm(-1,a)}${arm(1,-a)}
   <g transform="translate(0 -16) rotate(${P(b*.6)} 300 250)"><path transform="translate(0 ${P(j)})" d="M270 226h60l-6 30q-24 10-48 0z" fill="${W}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
   <path d="M300 116q58 0 56 62-2 26-22 32v22h-68v-22q-20-6-22-32-2-62 56-62z" fill="${W}" stroke="${INK}" stroke-width="6"/><path d="M276 220v12M288 220v12M300 220v12M312 220v12M324 220v12" stroke="${INK}" stroke-width="4"/>
-  <g fill="${INK}"><circle cx="276" cy="184" r="15"/><circle cx="324" cy="184" r="15"/></g><g fill="#ffc61a"><circle cx="278" cy="184" r="4"/><circle cx="326" cy="184" r="4"/></g><path d="M300 200l-8 13h16z" fill="${INK}"/><path fill="#1d1416" d="M300 215q-10-7-20 1-5 5-10 4 8 9 20 5 7-1 10-4 3 3 10 4 12 4 20-5-5 1-10-4-10-8-20-1z"/>${hair(.86)}</g></g></g>`}
+  <g fill="${INK}"><circle cx="276" cy="184" r="15"/><circle cx="324" cy="184" r="15"/></g><g fill="#ffc61a"><circle cx="278" cy="184" r="4"/><circle cx="326" cy="184" r="4"/></g><path d="M300 200l-8 13h16z" fill="${INK}"/><path fill="#1d1416" d="M300 215q-10-7-20 1-5 5-10 4 8 9 20 5 7-1 10-4 3 3 10 4 12 4 20-5-5 1-10-4-10-8-20-1z"/></g></g></g>`}
 
 /* ---------- game ---------- */
 let tipsy=0,tip=0,hicT=0,sel=0,goal=0,v=0,vel=0,mode='on',mt=0,chew=0,T=0,last=0,eaten=0,bits=[],shake=0,popped=false;
