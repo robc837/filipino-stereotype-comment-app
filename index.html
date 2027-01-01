@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Tito Boom</title>
-<meta name="claude:search" content="A sweary cartoon feeding game about Tito, a Filipino uncle on a weighing scale. Feed him lumpia, lechon and rice until he bursts, slim him down to a skeleton, make him sing an 80s style karaoke ballad, or push him in the sea. It has a live blood pressure reading, spoken lines, day and night, in red and yellow fiesta colours.">
+<meta name="claude:search" content="A sweary cartoon feeding game about Tito, a Filipino uncle on a weighing scale. Feed him lumpia, lechon, sisig and rice until he bursts, slim him down to a skeleton, make him sing an 80s style karaoke ballad, or push him in the sea. You can give him a name and send a friend a link with it in. It has a live blood pressure reading, spoken lines, day and night, in red and yellow fiesta colours.">
 <meta name="description" content="Feed Tito until he pops, make him sing, or chuck him in the sea. A silly cartoon game with a lot of swearing.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b3122b">
@@ -25,7 +25,7 @@ button{font:inherit;color:var(--ink);cursor:pointer;border:3px solid var(--ink);
 button:focus-visible{outline:4px solid #ffd23f;outline-offset:2px}
 header{display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;border-bottom:4px solid #fff}
 h1{white-space:nowrap;margin:0;flex:1;font:400 clamp(17px,6vw,40px)/1.05 Chango,"Arial Black",sans-serif;color:var(--sun);text-shadow:0 3px 0 #5c0716}
-header button{flex:none;width:46px;height:46px;padding:0;border-radius:50%;background:var(--white)}
+header>button{flex:none;width:46px;height:46px;padding:0;border-radius:50%;background:var(--white)}
 header svg,#reset svg{display:block;width:26px;height:26px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#reset svg{position:static;stroke-width:2.4}
 #nite[aria-pressed=true]{background:var(--deep);color:#fff;border-color:#fff}
 #reset{position:absolute;left:10px;bottom:10px;width:48px;height:48px;padding:0;border-radius:50%;background:var(--white)}
@@ -45,8 +45,8 @@ main svg{position:absolute;inset:0;width:100%;height:100%}
 #mute[aria-pressed=false] #cross,#mute[aria-pressed=true] #waves{display:none}
 [hidden]{display:none!important}
 footer{grid-row:4;border-top:4px solid #fff;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px))}
-footer>div{max-width:760px;margin:auto}
-#foods{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+footer>div{max-width:900px;margin:auto}
+#foods{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
 #foods button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:72px;padding:4px 2px;border-radius:12px;background:var(--deep);color:var(--white);font-size:14px;line-height:1.1}
 #foods svg{width:44px;height:44px}
 #foods [aria-checked=true]{background:var(--white);color:var(--ink)}
@@ -57,10 +57,14 @@ footer>div{max-width:760px;margin:auto}
 #acts button:active:not(:disabled){transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
 button:disabled{opacity:.55;cursor:default}
 #guy{cursor:pointer}#fx{pointer-events:none}
-@media(max-width:600px){#foods{grid-template-columns:repeat(4,minmax(0,1fr))}#foods button{min-height:58px}#foods svg{width:34px;height:34px}}
-@media(max-width:380px){#foods button{font-size:13px}}
+@media(max-width:600px){footer{padding-left:8px;padding-right:8px}#foods{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#foods button{font-size:13px;padding:4px 0;border-width:2px;white-space:nowrap}#foods button{min-height:58px}#foods svg{width:34px;height:34px}}
+@media(max-width:380px){#foods button{font-size:12px;letter-spacing:-.2px}}
 @media(max-height:600px){#foods button{min-height:46px;padding:2px;font-size:13px}#foods svg{width:26px;height:26px}#acts{margin-top:8px}#acts button{min-height:52px;font-size:13px}#acts b{font-size:19px}footer{padding-top:8px}}
 @media(max-height:480px) and (orientation:landscape){h1{font-size:22px}#talk{position:absolute;top:env(safe-area-inset-top,0px);left:220px;right:180px;height:62px;padding:0;border:0;background:none}#say{font-size:15px;padding:3px 14px}#score{display:flex;gap:10px;padding:3px 8px;font-size:13px}#score span{gap:5px}}
+#whot{white-space:nowrap}#who{display:flex;align-items:center;gap:6px;max-width:100%;min-height:46px;padding:0;border:0;background:none;font:inherit;color:inherit;text-shadow:inherit;text-align:left}
+#who svg{flex:none;width:18px;height:18px;margin:0;stroke:#fff;stroke-width:2.2}
+#ndlg label{display:block;margin:12px 0 4px;font-weight:600}#nin{width:100%;min-height:48px;padding:0 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:600 18px Fredoka,sans-serif;-webkit-user-select:text;user-select:text}
+#ndlg div{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#ndlg div button{flex:1 1 130px;min-height:48px;padding:0 14px;border-radius:24px;background:#fff}#ndlg #nok{background:var(--sun)}#ndlg #nshare{background:var(--teal)}#nmsg{min-height:1.4em;margin:10px 0 0;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
 /* app only */
 body{overscroll-behavior:none}
 #reset{bottom:72px}
@@ -73,7 +77,7 @@ dialog::backdrop{background:#000a}dialog h2{margin:0 0 6px;font-size:22px;line-h
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="syms"></defs></svg>
-<header><h1>Tito Boom</h1><button id="match" aria-label="Karaoke"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc61a" d="M12.500 8.500l3 3L6 20.500 3.500 18z"/><circle cx="15.500" cy="8" r="5.500" fill="#fff"/><path d="M11.500 4.500l7.500 7.500M15 2.700l5.500 5.500"/></svg></button><button id="dip" aria-label="Go for a swim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.500" r="5" fill="#fff" stroke="#e5202b" stroke-width="3"/><path stroke="#1b86a8" stroke-width="2.400" d="M2 16q2.500-3 5 0t5 0 5 0 5 0M2 21q2.500-3 5 0t5 0 5 0 5 0"/></svg></button><button id="nite" aria-label="Night time" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc61a" d="M20 14.500A8.700 8.700 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg></button></header>
+<header><h1><button id="who" aria-label="Tito Boom. Tap to name your Tito"><span id="whot">Tito Boom</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/></svg></button></h1><button id="match" aria-label="Karaoke"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc61a" d="M12.500 8.500l3 3L6 20.500 3.500 18z"/><circle cx="15.500" cy="8" r="5.500" fill="#fff"/><path d="M11.500 4.500l7.500 7.500M15 2.700l5.500 5.500"/></svg></button><button id="dip" aria-label="Go for a swim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.500" r="5" fill="#fff" stroke="#e5202b" stroke-width="3"/><path stroke="#1b86a8" stroke-width="2.400" d="M2 16q2.500-3 5 0t5 0 5 0 5 0M2 21q2.500-3 5 0t5 0 5 0 5 0"/></svg></button><button id="nite" aria-label="Night time" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc61a" d="M20 14.500A8.700 8.700 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg></button></header>
 <div id="talk"><p id="say" role="status">Have you eaten? Feed Tito.</p></div>
 <main>
 <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -144,6 +148,7 @@ dialog::backdrop{background:#000a}dialog h2{margin:0 0 6px;font-size:22px;line-h
 <button id="install" hidden>Install</button>
 <button id="newver" hidden>New version ready. Tap to update</button>
 </main>
+<dialog id="ndlg" aria-labelledby="nh"><form id="nform"><h2 id="nh">Name your Tito</h2>The title and the comments will use it. Send the link and your mate gets their own Tito.<label for="nin">His name</label><input id="nin" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Boom"><div><button id="nok">Save</button><button id="nshare" type="button">Share his link</button><button id="nx" type="button">Close</button></div><p id="nmsg" role="status"></p></form></dialog>
 <dialog id="idlg" aria-labelledby="ih"><h2 id="ih">Put Tito Boom on your Home Screen</h2>It opens full screen like any other app, and works without a connection.<ol id="isteps"></ol><button id="iclose">Got it</button></dialog>
 <footer><div>
   <div id="foods" role="radiogroup" aria-label="Choose what to feed him"></div>
@@ -163,7 +168,9 @@ const foods=[
 ['Balut','a balut',.12,'crunch','<path fill="#c98f5a" d="M16 46h32l-4 14H20z"/><path fill="#fbf6e6" d="M12 32q0 24 20 24t20-24l-6 5-5-7-6 6-5-7-6 6-6-5z"/><path fill="#8a6a4a" d="M20 31q0-15 12-15t12 15l-3-1-6 6-5-7-6 6z"/><path fill="#ffb01f" d="M28 26l-9 1 9 4z"/><circle cx="33" cy="23" r="2" fill="#260a12"/><path fill="none" stroke-width="2.500" d="M31 15q-4-6 0-10M36 15q2-6 7-7"/>'],
 ['San Miguel','a San Miguel',.09,'gulp','<path fill="#8a4a16" d="M26 4h12v14q0 5 5 9t5 11v18q0 5-5 5H21q-5 0-5-5V38q0-7 5-11t5-9z"/><path fill="#ffd257" d="M25 2h14v7H25z"/><path fill="#fff" d="M16 37h32v16H16z"/><path fill="#e5202b" stroke="none" d="M18 42h28v6H18z"/><path fill="none" stroke="#c98a4a" stroke-width="3" d="M23 31q2-4 6-7"/>'],
 ['Lechon','some lechon',.13,'crunch','<path fill="#3fb868" d="M2 48q30-16 60 0-30 16-60 0z"/><path fill="#a84c14" d="M16 42l-4 11h8l4-9zM40 42l4 11h7l-3-11z"/><path fill="#d2691e" d="M6 34q0-15 17-16h14l8-7 3 8q9 3 10 11l4 1v8l-5 1q-4 8-14 8H22Q6 48 6 34z"/><path fill="none" stroke="#f6b266" stroke-width="3.500" d="M16 25q8-3 18-2"/><path fill="none" d="M6 32q-5-2-2-7"/><circle cx="49" cy="27" r="2" fill="#260a12"/><circle cx="59" cy="42" r="5" fill="#e5202b"/>'],
-['Lambanog','a shot of lambanog',.1,'glug','<path fill="#eefaf5" d="M22 4h12v12q9 4 9 14v25q0 5-5 5H18q-5 0-5-5V30q0-10 9-14z"/><path fill="#ff8fb5" stroke="none" d="M15 32h26v22q0 4-4 4H19q-4 0-4-4z"/><path fill="#a9743f" d="M21 1h14v8H21z"/><path fill="#fff" d="M13 36h30v13H13z"/><path fill="none" stroke="#3fb868" stroke-width="3" d="M28 46v-6M28 40q-6-2-8 2M28 40q6-2 8 2"/><path fill="#ffd9e6" d="M45 42h16l-3 18H48z"/>']];
+['Tanduay','a bottle of Tanduay',.1,'glug','<path fill="#a8500f" d="M25 6h14v12q9 4 9 13v25q0 5-5 5H21q-5 0-5-5V31q0-9 9-13z"/><path fill="#d9821f" stroke="none" d="M20 33q0-6 6-9v31h-6z"/><path fill="#ffd257" d="M23 1h18v9H23z"/><path fill="#fff6dc" d="M16 34h32v18H16z"/><path fill="#e5202b" stroke="none" d="M18 47h28v3H18z"/><path fill="#1f48b8" stroke-width="1.500" d="M32 36l2 3.500 4 .5-3 2.500 1 4-4-2-4 2 1-4-3-2.500 4-.5z"/>'],
+['Sisig','some sizzling sisig',.11,'squish','<path fill="#a9743f" d="M3 44h58l-7 13H10z"/><path fill="#33292c" d="M4 38q28-12 56 0-2 11-28 11T4 38z"/><path fill="#c9772e" d="M11 37q1-9 9-8 4-7 12-4 9-3 12 4 9 0 9 8-20 9-42 0z"/><path fill="#fff" d="M22 28q3-8 13-6 10 1 8 7-5 6-13 4-8 1-8-5z"/><circle cx="33" cy="27" r="4.500" fill="#ffc61a"/><path fill="none" stroke="#e5202b" stroke-width="4" d="M16 35l5 2M45 34l4 2"/><path fill="none" stroke="#3fb868" stroke-width="4" d="M26 38l4 1M39 38l4-2"/><path fill="none" stroke="#fff" stroke-width="3" d="M20 17q-4-5 0-10M32 14q-4-5 0-11M44 17q-4-5 0-10"/>'],
+['Chicharron','some chicharron',.09,'crunch','<path fill="#fff" d="M10 34h44l-5 26H15z"/><path fill="#e5202b" stroke="none" d="M14 42h36l-1 7H15.500z"/><path fill="#e59a34" d="M7 32q-4-9 5-11-1-9 9-8 5-9 13-4 9-4 12 4 9 1 7 9 8 4 2 11-24 9-48-1z"/><path fill="none" stroke="#fbd28a" stroke-width="3.500" d="M15 27q4-5 9-2M28 17q5-3 8 1M39 28q5-4 9 0M27 31q3-3 7-1"/>']];
 $('syms').innerHTML=foods.map((f,i)=>`<symbol id="f${i}" viewBox="-2 -2 68 68"><g stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">${f[4]}</g></symbol>`).join('');
 $('foods').innerHTML=foods.map((f,i)=>`<button role="radio" id="food${i}" data-i="${i}"><svg aria-hidden="true"><use href="#f${i}"/></svg>${f[0]}</button>`).join('');
 
@@ -215,6 +222,7 @@ const snd={
       if(!gap)for(let j=0;j<per&&i+j<n;j++){const q=j/R;d[i+j]=(Math.sin(q*1100)*Math.exp(-q*190)+rnd(-.5,.5)*Math.exp(-q*420))*rnd(.8,1)}i+=per}
     const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime;s.buffer=b;f.type='lowpass';f.frequency.setValueAtTime(700,t);f.frequency.linearRampToValueAtTime(1500,t+len);f.Q.value=3;
     g.gain.setValueAtTime(1.3,t);g.gain.setValueAtTime(1.3,t+len*.8);g.gain.linearRampToValueAtTime(0,t+len);s.connect(f).connect(g).connect(out);s.start()},
+  sizzle(){hiss('highpass',5200,3200,1.7,.5);for(let i=0;i<22;i++)hiss('bandpass',rnd(2500,6000),3000,.03,.5,rnd(0,1.6),4)},
   megaburp(){tone('sawtooth',118,58,1.5,1.3,0,19,560);tone('sawtooth',93,44,1.5,.8,.02,27,380);hiss('bandpass',300,1500,1.7,.8,.1,.8)},
   gull(){[[0,.13,620,900],[.16,.13,760,1000],[.32,.2,900,1250],[.54,.75,1350,520]].forEach(([t,l,a,b])=>{tone('sawtooth',a,b,l,.2,t,t>.5?16:0,2600);tone('triangle',a*1.5,b*1.5,l,.14,t)})}, // cock-a-doodle-doo
   cluck(){[0,.13,.26,.45].forEach((t,i)=>tone('square',i===3?480:420,i===3?980:300,i===3?.28:.07,.13,t,0,1900))},
@@ -254,7 +262,7 @@ const snd={
 };
 
 /* ---------- his voice: recorded lines in one file, [start, length] in seconds ---------- */
-const VO={"thin1":[0.25,1.13],"thin2":[1.63,0.95],"thin3":[2.83,1.59],"thin4":[4.67,1.6],"thin5":[6.51,1.99],"norm1":[8.75,1.57],"norm2":[10.57,0.59],"norm3":[11.41,1.07],"norm4":[12.72,1.7],"norm5":[14.68,1.58],"norm6":[16.51,1.61],"big1":[18.37,1.83],"big2":[20.45,1.54],"big3":[22.24,0.92],"big4":[23.41,1.5],"big5":[25.16,1.47],"big6":[26.88,1.26],"big7":[28.39,2.22],"big8":[30.86,1.5],"big9":[32.61,1.64],"drunk1":[34.51,1.83],"drunk2":[36.59,1.54],"drunk3":[38.38,1.26],"drunk4":[39.89,1.33],"drunk5":[41.47,1.43],"rice1":[43.15,1.29],"rice2":[44.69,1.61],"halohalo1":[46.55,1.21],"halohalo2":[48.01,1.43],"pancit1":[49.69,1.42],"pancit2":[51.35,1.89],"balut1":[53.5,1.54],"balut2":[55.28,1.21],"beer1":[56.74,0.88],"beer2":[57.87,1.22],"lechon1":[59.34,1.8],"lechon2":[61.4,1.78],"lechon3":[63.42,0.99],"lumpia1":[64.66,1.78],"lumpia2":[66.7,1.45],"lumpia3":[68.4,1.62],"zap1":[70.27,1.06],"zap2":[71.58,1.43],"zap3":[73.26,1.41],"zap4":[74.92,2.04],"zap5":[77.21,1.77],"zap6":[79.23,0.71],"bones1":[80.19,1.14],"bones2":[81.58,1.69],"bones3":[83.52,1.21],"poke1":[84.98,0.48],"poke2":[85.71,0.63],"poke3":[86.59,1.22],"poke4":[88.06,1.42],"poke5":[89.73,1.13],"poke6":[91.11,1.32],"cross1":[92.68,1.49],"cross2":[94.42,2.15],"cross3":[96.81,1.29],"fart1":[98.35,1.03],"fart2":[99.62,1.1],"fart3":[100.97,1.31],"fart4":[102.53,1.48],"fart5":[104.26,1.38],"fuse1":[105.89,0.96],"fuse2":[107.1,1.53],"fuse3":[108.89,1.57],"fuse4":[110.71,1.38],"fly1":[112.34,0.98],"fly2":[113.56,1.51],"float1":[115.32,1.59],"float2":[117.16,2.07],"sink1":[119.48,1.27],"sink2":[121.0,1.51],"swim1":[122.76,1.28],"swim2":[124.29,1.29],"swim3":[125.83,2.69],"dry1":[128.77,1.33],"dry2":[130.35,1.49],"dry3":[132.09,1.45],"back1":[133.8,1.32],"back2":[135.36,1.54],"back3":[137.16,1.34],"sing1":[138.75,1.9],"sing2":[140.9,1.4],"sing3":[142.55,1.34],"high1":[144.14,0.86],"high2":[145.25,0.87],"high3":[146.38,1.44],"flat1":[148.07,1.43],"flat2":[149.75,0.85],"flat3":[150.85,1.64],"flat4":[152.74,1.37],"lost1":[154.35,1.63],"lost2":[156.24,1.46],"lost3":[157.95,1.84],"won1":[160.04,2.21],"won2":[162.5,1.85],"night1":[164.61,1.89],"night2":[166.75,1.37],"night3":[168.37,1.96],"night4":[170.58,1.57],"norm7":[172.4,1.88],"norm8":[174.53,1.85],"norm9":[176.63,2.61],"halohalo3":[179.49,1.63],"halohalo4":[181.37,2.11],"drunk6":[183.74,2.54],"drunk7":[186.53,2.06],"poke9":[188.84,2.05],"fuse5":[191.13,1.33],"night5":[192.71,2.48],"back4":[195.44,1.85],"zap7":[197.54,2.13],"drunk8":[199.92,1.37],"drunk9":[201.54,1.64],"night6":[203.43,2.29],"big0":[205.97,1.54],"chicharron":[207.75,1.24],"sisig":[209.24,1.19]};
+const VO={"thin1":[0.25,1.13],"thin2":[1.63,0.95],"thin3":[2.83,1.59],"thin4":[4.67,1.6],"thin5":[6.51,1.99],"norm1":[8.75,1.57],"norm2":[10.57,0.59],"norm3":[11.41,1.07],"norm4":[12.72,1.7],"norm5":[14.68,1.58],"norm6":[16.51,1.61],"big1":[18.37,1.83],"big2":[20.45,1.54],"big3":[22.24,0.92],"big4":[23.41,1.5],"big5":[25.16,1.47],"big6":[26.88,1.26],"big7":[28.39,2.22],"big8":[30.86,1.5],"big9":[32.61,1.64],"drunk1":[34.51,1.83],"drunk2":[36.59,1.54],"drunk3":[38.38,1.26],"drunk4":[39.89,1.33],"drunk5":[41.47,1.43],"rice1":[43.15,1.29],"rice2":[44.69,1.61],"halohalo1":[46.55,1.21],"halohalo2":[48.01,1.43],"pancit1":[49.69,1.42],"pancit2":[51.35,1.89],"balut1":[53.5,1.54],"balut2":[55.28,1.21],"beer1":[56.74,0.88],"beer2":[57.87,1.22],"lechon1":[59.34,1.8],"lechon2":[61.4,1.78],"lechon3":[63.42,0.99],"lumpia1":[64.66,1.78],"lumpia2":[66.7,1.45],"lumpia3":[68.4,1.62],"zap1":[70.27,1.06],"zap2":[71.58,1.43],"zap3":[73.26,1.41],"zap4":[74.92,2.04],"zap5":[77.21,1.77],"zap6":[79.23,0.71],"bones1":[80.19,1.14],"bones2":[81.58,1.69],"bones3":[83.52,1.21],"poke1":[84.98,0.48],"poke2":[85.71,0.63],"poke3":[86.59,1.22],"poke4":[88.06,1.42],"poke5":[89.73,1.13],"poke6":[91.11,1.32],"cross1":[92.68,1.49],"cross2":[94.42,2.15],"cross3":[96.81,1.29],"fart1":[98.35,1.03],"fart2":[99.62,1.1],"fart3":[100.97,1.31],"fart4":[102.53,1.48],"fart5":[104.26,1.38],"fuse1":[105.89,0.96],"fuse2":[107.1,1.53],"fuse3":[108.89,1.57],"fuse4":[110.71,1.38],"fly1":[112.34,0.98],"fly2":[113.56,1.51],"float1":[115.32,1.59],"float2":[117.16,2.07],"sink1":[119.48,1.27],"sink2":[121.0,1.51],"swim1":[122.76,1.28],"swim2":[124.29,1.29],"swim3":[125.83,2.69],"dry1":[128.77,1.33],"dry2":[130.35,1.49],"dry3":[132.09,1.45],"back1":[133.8,1.32],"back2":[135.36,1.54],"back3":[137.16,1.34],"sing1":[138.75,1.9],"sing2":[140.9,1.4],"sing3":[142.55,1.34],"high1":[144.14,0.86],"high2":[145.25,0.87],"high3":[146.38,1.44],"flat1":[148.07,1.43],"flat2":[149.75,0.85],"flat3":[150.85,1.64],"flat4":[152.74,1.37],"lost1":[154.35,1.63],"lost2":[156.24,1.46],"lost3":[157.95,1.84],"won1":[160.04,2.21],"won2":[162.5,1.85],"night1":[164.61,1.89],"night2":[166.75,1.37],"night3":[168.37,1.96],"night4":[170.58,1.57],"norm7":[172.4,1.88],"norm8":[174.53,1.85],"norm9":[176.63,2.61],"halohalo3":[179.49,1.63],"halohalo4":[181.37,2.11],"drunk6":[183.74,2.54],"drunk7":[186.53,2.06],"poke9":[188.84,2.05],"fuse5":[191.13,1.33],"night5":[192.71,2.48],"back4":[195.44,1.85],"zap7":[197.54,2.13],"drunk8":[199.92,1.37],"drunk9":[201.54,1.64],"night6":[203.43,2.29],"big0":[205.97,1.54],"chicharron":[207.75,1.24],"sisig":[209.24,1.19],"sizzle1":[210.68,1.79],"sizzle2":[212.72,2.05],"crackle1":[215.02,1.27],"crackle2":[216.54,1.42]};
 let raw=null,vbuf=null,talking=null,talkEnd=0;const spoken=new Map();let spokenN=0;
 function decode(){if(!raw||!ac||vbuf)return;const b=raw;raw=null;ac.decodeAudioData(b,x=>{vbuf=x},()=>{})}
 fetch('voice.mp3').then(r=>r.ok?r.arrayBuffer():null).then(b=>{raw=b;decode()}).catch(()=>{});
@@ -295,7 +303,7 @@ function sleeve(pt,end){
   f+=`M${[...Array(10)].map((_,i)=>q(.382+.026*Math.cos(i*Math.PI/5),.32*Math.sin(i*Math.PI/5))).join('L')}z`;
   if(end>.7){s+=zig(.69,.74)+zig(.725,.775);f+=spears(.79,.86)+band(.875,.9)}
   return `<g opacity=".88"><path d="${f}" fill="${TAT}"/><path d="${s}" fill="none" stroke="${TAT}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>`}
-let rounds=0,freeze=0,ring=0,bpx=0,bpt='',hot2=4,songN=Math.floor(Math.random()*8),said=0,look=0,up=0,sad=0,game=null,night=false,wob=0,cross=0,strand=null;
+let craving=null,rounds=0,freeze=0,ring=0,bpx=0,bpt='',hot2=4,songN=Math.floor(Math.random()*8),said=0,look=0,up=0,sad=0,game=null,night=false,wob=0,cross=0,strand=null;
 function man(v,mouth,T){
   const f=clamp(v,0,1.15),s=clamp(-v,0,1),br=calm?0:Math.sin(T*2.4)*2;
   const skin=freeze>0?'#8ecbe8':mix([208,148,102],f>.6?[222,72,50]:[186,160,126],f>.6?(f-.6)*1.9>1?1:(f-.6)*1.9:s*.8),shade=freeze>0?'#5b9cc0':f>.6?'#a82f22':'#a8683f';
@@ -368,10 +376,13 @@ const zapped=bands([
 [-.3,.2,["Bollocks, he can see his own knob again.","Who nicked his arse?","His shorts are hanging on by a prayer.","Every tita at the party: \"are you sick?\"","He's got a neck! Who knew?","Looks like shit. Needs lumpia."]],
 [-.99,-.3,["He IS the lumpia now.","Seen more meat on a fishball.","His lola's seen him. She's getting the big pot.","The electric fan just blew him into next door.","Arse: missing, presumed dead.","He's a barbecue stick with a moustache.","Even the mosquitoes feel sorry for him.","He's hiding behind the mic stand. All of him.","Turn sideways, Tito. Oh shit. He did."]],
 [-2,-.99,["He's absolutely boned. Literally.","Blood pressure: fucking perfect, finally.","Still has the moustache. Respect.","Stock. He's basically stock.","Every street dog in town is on its way.","Nothing left to zap, you heartless bastard."]]]);
-const drunk=["Tanduay. Breakfast of former champions.","Half a bottle of Tanduay. He can speak Spanish now.","Tanduay and Coke. Hold the fucking Coke.","The Tanduay's empty. So are his eyes.","He's 80 proof. Keep him away from candles.","He's telling the Tanduay bottle it's his best friend.","One more Tanduay and he'll do \"My Way\".","He's confessed about the house. To the Santo Niño.","He's crying into the ube jar.","He's signed his cousin's land away. Twice.","Pissed as a fart.","Shitfaced. Gloriously shitfaced.","One glass, passed round. He's not passing it.","He's singing to a lamp post. In harmony.","He loves you. He loves everyone. He's crying.","He's texted his ex the lyrics to \"Hello\".","Lambanog. Also removes paint.","He's challenged the rooster to a fight.","The rooster's winning.","He's telling the basketball story again.","He's explaining the plot of a song.","Two Bahala Na signs? He's sure there are two.","Said goodbye an hour ago. Still at the gate.","He's just proposed to the karaoke machine.","He's only had the one. The one case.","Walking home. Wrong fucking island.","He's asked the scale if it's married.","He says he's fine to sing. He is not."];
+const drunk=["Tanduay. Breakfast of former champions.","Half a bottle of Tanduay. He can speak Spanish now.","Tanduay and Coke. Hold the fucking Coke.","The Tanduay's empty. So are his eyes.","He's 80 proof. Keep him away from candles.","He's telling the Tanduay bottle it's his best friend.","One more Tanduay and he'll do \"My Way\".","He's confessed about the house. To the Santo Niño.","He's crying into the ube jar.","He's signed his cousin's land away. Twice.","Pissed as a fart.","Shitfaced. Gloriously shitfaced.","One glass, passed round. He's not passing it.","He's singing to a lamp post. In harmony.","He loves you. He loves everyone. He's crying.","He's texted his ex the lyrics to \"Hello\".","Tanduay. Also removes paint.","He's challenged the rooster to a fight.","The rooster's winning.","He's telling the basketball story again.","He's explaining the plot of a song.","Two Bahala Na signs? He's sure there are two.","Said goodbye an hour ago. Still at the gate.","He's just proposed to the karaoke machine.","He's only had the one. The one case.","Walking home. Wrong fucking island.","He's asked the scale if it's married.","He says he's fine to sing. He is not."];
 const songs=["Total Eclipse of the Pork","Careless Crisps","Every Rose Has Its Rice","I Want to Know What Lard Is","Lechon a Prayer","All Out of Lumpia","Hard to Say I'm Salty","Take My Breath Away (Literally)"];
 const stay={fly:3.2,float:4.4,sink:1.9,swim:3.3};
 const moments={
+sisig:["Pig's face, chopped up. Best face in the room.","Sizzling sisig. That's his arteries you can hear.","He licked the hot plate. Of course he fucking did.","Egg on top. For his health.","Ears, cheeks, liver. He's eating his own portrait.",],
+chicharron:["Deep-fried pig skin. It's basically a crisp, he says.","One bag of chicharron. One loud artery.","He dips it in vinegar. So it's a salad.","You can hear that crunch in Cebu.","Crumbs in the moustache. That's for later.",],
+atlast:["FINALLY! He's been shouting for that!","About bloody time. He's nearly crying.","You heard him! Good lad. Now get him another drink.",],
 badge:["Ping! There goes the gold chain.","The chain's gone. That was his inheritance.","His neck just ate the jewellery.","Mind your eye! That was eighteen carat. He says."],
 fuse:["He's full of Tanduay! Nobody light a fucking match!","Hide the Santo Niño! He's gonna blow!","His skin's gone ube! That's not fucking good!","He's gonna blow! Save the fucking lumpia!","Shit. Shit. Shit. Shit. Shit.","Putang ina! Everybody behind the pig!","Blood pressure: yes.","That was not a burp. Run.","Hide the karaoke machine! He's going!"],
 boom:["Kaboom! That was the Tanduay going up.","Kaboom! The Santo Niño didn't even blink.","Kaboom! Purple. Why is it all purple?","Kaboom! And nobody knows where the deeds are.","Kaboom! Crackling for everyone!","Kaboom! Bloody hell, it's in my halo-halo.","Kaboom! What a fucking mess.","Kaboom! Rice as far as the eye can see.","Kaboom! Only the tsinelas survived.","Kaboom! The volcano's taking notes.","Kaboom! Told him to take his tablets.","Kaboom! They heard it in Cebu."],
@@ -381,7 +392,7 @@ poke:["Squishy as warm ube.","Poke him all you like. He's not giving the house b
 cross:["You mentioned the land title. Big mistake.","He's reaching for the slipper. Run.","Oh shit. The tsinelas is coming off.","Now you've pissed him off.","He's gone full angry tito.","That's his angry face. Or wind."],
 prod:["Leave him alone. He's dead.","Mind his ribs. They're not barbecue.","Careful, bits come off.","You've poked a skeleton. Happy?"],
 balloon:["Left the country before the lawyer's letter came.","There he goes, the daft bastard.","Pffffft! Next stop, Cebu.","Tell his wife he'll be late. Again.","Powered entirely by rice.","Cleared for take-off. No fucking landing."],
-float:["He's off to America. To steal the other house.","Who put helium in Tito?","Overseas worker. Technically.","He's forgotten his balikbayan box!","Up, up and off his tits on lambanog.","Love lifts him up where he belongs."],
+float:["He's off to America. To steal the other house.","Who put helium in Tito?","Overseas worker. Technically.","He's forgotten his balikbayan box!","Up, up and off his tits on Tanduay.","Love lifts him up where he belongs."],
 sink:["He's taken the land title down with him!","He's fallen in. He can't fucking swim!","Seven thousand islands. Not one lesson.","Glub. That's Tagalog for glub.","He sank like a Christmas ham.","Still holding the lumpia. Hero."],
 swim:["Full of Tanduay and he still can't fucking float.","He's promising the Santo Niño he'll be good.","Seven thousand islands. Can't fucking swim.","He said \"I'll just stay in the shallow end\".","That IS the shallow end, Tito.","Swims like a fridge.","Somebody call the cousin! Any cousin!","He's wearing the gold chain. It's not helping."],
 dry:["Saved by the Santo Niño. Straight back to sinning.","Saved by a rubber ring. And his own belly.","He's telling everyone he was diving.","Straight back to the buffet. Shaken. Hungry.","He drank half the bloody sea. Blood pressure's up.","Fucking hell. Never invite him to Boracay."],
@@ -395,9 +406,18 @@ day:["Morning. The Tanduay won.","He's never drinking Tanduay again. Until lunch
 meat:["Bugger me, he's alive!","Rice. It raises the dead.","Back from the dead for seconds."],
 fresh:["Glued him back together with Tanduay.","Back from the dead. The relatives are gutted.","Right, you greedy old bastard. Eat.","Put Tito back together with sticky rice.","Good as new. Blood pressure's still shit.","Found most of him. Go again.","Have you eaten? Doesn't fucking matter. Eat."]};
 let turn=0;const used=new Map();
+// his name: from a shared link (#Rob), or remembered from last time. It is only ever shown as text
+const HOME='https://robc837.github.io/filipino-stereotype-comment-app/',clean=s=>[...String(s).normalize('NFC').replace(/[^\p{L}\p{M}\p{N} '.-]/gu,'').replace(/\s+/g,' ').trim().replace(/^tito\s+(?=\S)/i,'')].slice(0,12).join('').trim();
+let nick='';
+const named=l=>{if(!nick)return l;const n='Tito '+nick;if(/\bTito\b/.test(l))return l.replace(/\bTito\b/,()=>n);
+  return Math.random()<.45?l.replace(/^(He's|His|He)(?= )/,w=>w==='He'?n:n+"'s"):l};
+function fit(){const t=$('whot'),h=t.closest('h1');t.style.fontSize='';let s=parseFloat(getComputedStyle(h).fontSize);while(s>12&&(t.scrollWidth>t.clientWidth+1||t.offsetHeight>50)){s-=1;t.style.fontSize=s+'px'}}
+function setNick(s,keep=true){nick=clean(s);if(/^boom$/i.test(nick))nick='';const t='Tito '+(nick||'Boom');$('whot').textContent=t;$('whot').style.whiteSpace=nick?'normal':'';document.title=t;$('who').setAttribute('aria-label',t+'. Tap to name your Tito');if(keep)try{localStorage.titoName=nick}catch{}fit()}
+const fromLink=()=>{let s='';try{s=clean(decodeURIComponent(location.hash.slice(1)).replace(/_/g,' '))}catch{}if(!s)return false;setNick(s);say(`Tito ${nick||'Boom'}! Have you eaten?`);return true};
+const link=()=>HOME+(nick?'#'+encodeURIComponent(nick.replace(/ /g,'_')):'');
 const fresh=a=>{ // whichever suitable line was said longest ago; unsaid ones first, in random order
   const age=l=>used.get(l)||0,low=Math.min(...a.map(age));a=a.filter(l=>age(l)===low);
-  const l=a[Math.floor(Math.random()*a.length)];used.set(l,++turn);say(l)};
+  const l=a[Math.floor(Math.random()*a.length)];used.set(l,++turn);say(named(l))};
 const heckle=()=>fresh(fed.filter(l=>goal>=l[0]&&(goal<l[1]||l[1]===1)).map(l=>l[2]));
 const slur=()=>{const a=drunk.filter(l=>!used.has(l));a.length?fresh(a):fresh(drunk.concat(fed.filter(l=>goal>=l[0]&&(goal<l[1]||l[1]===1)).map(l=>l[2])))};
 const tease=()=>fresh(zapped.filter(l=>goal>l[0]&&goal<=l[1]).map(l=>l[2]));
@@ -421,9 +441,10 @@ function bite(i){
   if(goal>.5&&!popped){popped=true;snd.ping();add(`<g transform="scale(1.5)">${badge}</g>`,{x:300,y:315,vx:300,vy:-520,vr:600})}
   if(goal>=.995){mode='fuse';mt=0;timers=[];strand=null;fresh(moments.fuse);snd.creak();speak('fuse',true);ui();return}
   react(i);
-  hadBadge&&popped?fresh(moments.badge):i===7?slur():heckle()}
+  hadBadge&&popped?fresh(moments.badge):i===7?slur():i>7&&(craving?.[0]===SNACK[i]||Math.random()<.5)?(fresh(craving?.[0]===SNACK[i]?moments.atlast:moments[SNACK[i]]),craving=null):heckle()}
+const SNACK={8:'sisig',9:'chicharron'};
 // what each food does to him on the way down, and whether he has anything to say
-const chat={0:'rice',2:'halohalo',3:'pancit',4:'balut',5:'beer',6:'lechon',7:'drunk'};
+const chat={0:'rice',2:'halohalo',3:'pancit',4:'balut',5:'beer',6:'lechon',7:'drunk',8:'sizzle',9:'crackle'};
 function steam(k){snd.kettle();for(let n=0;n<k;n++)later(n*.08,()=>{for(const q of[-1,1])add(puff('#fff'),{x:300+q*78,y:180,vx:q*rnd(120,200),vy:rnd(-60,0),grav:-40,life:.6,sc:.5})})}
 function react(i){
   nextFart-=i===0?2:1;const windy=nextFart<=0&&i!==5;
@@ -432,10 +453,12 @@ function react(i){
   if(i===4){later(.35,snd.cluck);for(let n=0;n<8;n++)add(`<path d="M-14 0q14-12 28 0-14 12-28 0zM-14 0h-8" fill="#fff" stroke="${INK}" stroke-width="3"/>`,{x:300,y:230,vx:rnd(-190,190),vy:rnd(-260,-90),vr:rnd(-200,200),drift:1,life:rnd(1.4,2.2)})}
   if(i===5)later(.6,()=>{snd.megaburp();blow=1;chew=1.2;shake=Math.max(shake,calm?0:.2);for(let n=0;n<3;n++)later(n*.18,()=>add('<path d="M-20-26q26 26 0 52" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>',{x:330,y:225,vx:330,vy:-40,grav:0,grow:3,life:.8}))});
   if(i===6){bpx+=45;later(.3,()=>steam(10))}
+  if(i===8){bpx+=30;snd.sizzle();for(let n=0;n<9;n++)later(n*.09,()=>add(puff('#fff'),{x:300+rnd(-70,70),y:240,vx:rnd(-40,40),vy:rnd(-120,-60),grav:-40,grow:1,life:1,sc:rnd(.4,.9)}))}
+  if(i===9){bpx+=20;later(.45,snd.crunch);later(.9,snd.crunch);for(let n=0;n<12;n++)add(`<path d="M-8-3l7-5 9 4-3 8-9 2z" fill="#e59a34" stroke="${INK}" stroke-width="2.5"/>`,{x:300,y:230,vx:rnd(-230,230),vy:rnd(-300,-60),vr:rnd(-400,400),life:rnd(.8,1.3)})}
   if(windy){nextFart=7+Math.floor(Math.random()*5);later(1,()=>fart(i===0?2.1:rnd(.7,1.5)))}
   const kind=chat[i],size=goal<-.15?'thin':goal<.15?'norm':'big',fond=kind&&(!tried[i]||i===7||Math.random()<.3&&!(spokenN-(spoken.get(kind)||-9)<4));
   if(i===5||i===7){ // every other drink he shouts for bar snacks, chicharron and sisig in turn
-    if(rounds++%2===0){const [id,l]=rounds%4===1?['chicharron','"Pass me the chicharron!"']:['sisig','"Where is the sisig?"'];tried[i]=true;later(i===5?2.1:1.5,()=>{say(l);speak(id,true)});return}}
+    if(rounds++%2===0){const [id,l]=craving=rounds%4===1?['chicharron','"Pass me the chicharron!"']:['sisig','"Where is the sisig?"'];tried[i]=true;later(i===5?2.1:1.5,()=>{say(l);speak(id,true)});return}}
   if(eaten===1||fond||Math.random()<.5)later(i===5?2.1:.65,()=>speak(fond?kind:size));tried[i]=true}
 function fart(len){
   if(mode!=='on')return;const z=Math.max(0,goal);snd.fart(len,95-35*z,.5);jolt=len;droop=1;vel+=.6;wob=Math.max(wob,.8);fresh(moments.fart);
@@ -502,7 +525,7 @@ function boom(){
   end='boom';mode='gone';mt=0;tipsy=tip=0;shake=calm?0:1;snd.boom();snd.roar();fresh(moments.boom);ui();
   let star='';for(let n=0;n<28;n++){const a=n/28*Math.PI*2,r=n%2?150:n%4?270:320;star+=(n?'L':'M')+P(Math.cos(a)*r)+' '+P(Math.sin(a)*r)}
   add(`<path d="${star}z" fill="#d92c20" stroke="${INK}" stroke-width="8"/><path d="${star}z" fill="#ffc61a" transform="scale(.72)"/><path d="${star}z" fill="#fff" transform="scale(.4)"/>`,{y:370,grav:0,life:.55,star:1});
-  for(let n=0;n<(calm?10:34);n++)add(foodBit(n%8,rnd(50,100)),{x:300+rnd(-60,60),y:370+rnd(-60,60),vx:rnd(-520,520),vy:rnd(-900,-120),vr:rnd(-500,500),life:2.6});
+  for(let n=0;n<(calm?10:34);n++)add(foodBit(n%foods.length,rnd(50,100)),{x:300+rnd(-60,60),y:370+rnd(-60,60),vx:rnd(-520,520),vy:rnd(-900,-120),vr:rnd(-500,500),life:2.6});
   for(let n=0;n<16;n++)add(puff(n%2?'#fff':'#f6d9a8'),{y:380,vx:rnd(-260,260),vy:rnd(-230,160),grav:-60,life:1.5,sc:rnd(1.5,4)});
   add(shirt,{y:300,vx:-50,vy:-420,drift:1,life:6});
   add(`<path d="M-54-30q54 16 108 0l14 58q-34 12-60 2L0 12-8 30q-26 10-60-2z" fill="${NAVY}" stroke="${INK}" stroke-width="5"/>`,{y:450,vx:60,vy:-560,drift:1,life:6})}
@@ -521,7 +544,7 @@ function frame(now){
   tipsy=Math.max(0,tipsy-dt*.075);tip+=(Math.min(1,tipsy*1.6)-tip)*Math.min(1,dt*4);
   if(tipsy>.15&&mode==='on'&&(hicT-=dt)<0){hicT=rnd(1.8,3);snd.hic();vel+=.35;
     add(`<text text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="34" fill="#fff" stroke="${INK}" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Hic!</text>`,{x:395,y:185,vx:35,vy:-50,grav:0,life:1.1});
-    for(let n=0;n<4;n++)add(`<circle r="${rnd(5,10)}" fill="#7be388" stroke="${INK}" stroke-width="3"/>`,{x:315,y:215,vx:rnd(-50,70),vy:rnd(-130,-60),grav:-30,life:1.3})}
+    for(let n=0;n<4;n++)add(`<circle r="${rnd(5,10)}" fill="#f2b65a" stroke="${INK}" stroke-width="3"/>`,{x:315,y:215,vx:rnd(-50,70),vy:rnd(-130,-60),grav:-30,life:1.3})}
   chew=Math.max(0,chew-dt);shake=Math.max(0,shake-dt*1.6);
   const flying=bits.some(b=>b.fly),mouth=mode==='fuse'?.9:stay[mode]?.8:T<talkEnd?.12+Math.abs(Math.sin(T*17))*.5:strand?.35:game?.1+Math.abs(Math.sin(T*4.2))*.75:chew?Math.abs(Math.sin(chew*21))*.6:flying?1:0;
   const q=mode==='fuse'&&!calm?mt*7:shake*22;
@@ -562,12 +585,21 @@ function town(dt){
 
 $('guy').addEventListener('pointerdown',poke);
 $('foods').onclick=e=>{const b=e.target.closest('button');if(b){wake();pick(+b.dataset.i);if(ac)tone('sine',500,800,.07,.2)}};
-$('foods').onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();pick((sel+d+8)%8,true)}};
+$('foods').onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();pick((sel+d+foods.length)%foods.length,true)}};
 $('fat').onclick=feed;$('thin').onclick=slim;$('reset').onclick=()=>reset();$('match').onclick=kickoff;$('dip').onclick=swim;$('nite').onclick=()=>setNight(!night);$('again').onclick=()=>reset();
 const muteUi=()=>{$('mute').setAttribute('aria-pressed',muted)};
 $('mute').onclick=()=>{muted=!muted;wake();if(out)out.gain.value=muted?0:.8;try{localStorage.titoMute=muted?'1':'0'}catch{}muteUi()};
+$('who').onclick=()=>{$('nin').value=nick;$('nmsg').textContent='';$('ndlg').showModal()};
+$('nx').onclick=()=>$('ndlg').close();$('ndlg').onclick=e=>{if(e.target===$('ndlg'))$('ndlg').close()};
+const unlink=()=>{try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch{}}; // or a reload would bring the link's name back
+$('nform').onsubmit=e=>{e.preventDefault();setNick($('nin').value);unlink();$('ndlg').close();say(nick?`This is Tito ${nick}. Feed him.`:'Back to plain old Tito Boom.')};
+$('nshare').onclick=async()=>{setNick($('nin').value);unlink();const url=link(),t=`Meet Tito ${nick||'Boom'}. Feed him till he pops.`;
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({title:'Tito '+(nick||'Boom'),text:t,url});return}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(url);$('nmsg').textContent='Link copied. Paste it to your mate.'}catch{$('nmsg').textContent='Copy this link: '+url}};
+if(!fromLink()){let s='';try{s=localStorage.titoName||''}catch{}if(s)setNick(s)}
+addEventListener('hashchange',fromLink);addEventListener('resize',fit);document.fonts?.ready.then(fit);
 muteUi();pick(0);ui();{const h=new Date().getHours();if(h>=20||h<6)setNight(true,true)} // starts as day or night by the player's own clock
-const hot=window.claude?.hot,start=d=>{if(d&&typeof d.goal==='number'){pick(clamp(d.sel|0,0,7));goal=v=clamp(d.goal,-1,.99);if(goal<=-.99)mode='bones';if(goal)goal<0?tease():heckle();ui()}requestAnimationFrame(frame)};
+const hot=window.claude?.hot,start=d=>{if(d&&typeof d.goal==='number'){pick(clamp(d.sel|0,0,foods.length-1));goal=v=clamp(d.goal,-1,.99);if(goal<=-.99)mode='bones';if(goal)goal<0?tease():heckle();ui()}requestAnimationFrame(frame)};
 hot?.snapshot?.(()=>({sel,goal:mode==='gone'||mode==='fuse'?0:goal}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 }

@@ -121,7 +121,11 @@ drunk9|Who finished the fucking {tanduay}?
 night6|One glass of {tanduay}. Okay, one bottle.
 big0|This belly? Pork and {tanduay}.
 chicharron|Pass me the {chicharron}!
-sisig|Where is the {sisig}?'''
+sisig|Where is the {sisig}?
+sizzle1|Listen to that sizzle. Beautiful.
+sizzle2|Pig face. My favourite fucking face.
+crackle1|Crunchy! Like my knees.
+crackle2|Where's the fucking vinegar?'''
 L=L.replace('That machine is racist.','Who the fuck programmed this?')
 # Filipino English: tapped r, five pure vowels, d and t for th, s for z, every vowel given its full value
 ACCENT=[('wˈɜːɹ','wˈoɹ'),('wˈɜː','wˈoɾ'),('ʌʔn','ʌton'),('ʔn','ten'),('ɾ','t'),('ɡˌənə','ɡˌana'),('ɚɹ','ɛɾ'),('ɚ','ɛɾ'),('ɜːɹ','ɛɾ'),('ɜː','ɛɾ'),('ɝ','ɛɾ'),('eɪ','ɛi'),('aɪ','ai'),('ɔɪ','oi'),('oʊ','o'),('aʊ','au'),
