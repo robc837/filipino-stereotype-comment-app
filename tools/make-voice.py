@@ -105,17 +105,31 @@ night2|Who's got the microphone?
 night3|Just one beer. Said nobody, ever.
 night4|My wife thinks I'm at church.'''
 L=L.replace('That machine is racist.','Who the fuck programmed this?')
-SR=24000;out=[np.zeros(6000,np.float32)];pos=.25;VO={}
-for ln in L.split('\n'):
-    i,t=ln.split('|');ph=''
+# Filipino English: tapped r, five pure vowels, d and t for th, s for z, every vowel given its full value
+ACCENT=[('wˈɜːɹ','wˈoɹ'),('wˈɜː','wˈoɾ'),('ʌʔn','ʌton'),('ʔn','ten'),('ɾ','t'),('ɡˌənə','ɡˌana'),('ɚɹ','ɛɾ'),('ɚ','ɛɾ'),('ɜːɹ','ɛɾ'),('ɜː','ɛɾ'),('ɝ','ɛɾ'),('eɪ','ɛi'),('aɪ','ai'),('ɔɪ','oi'),('oʊ','o'),('aʊ','au'),
+ ('əl','ol'),('ɐ','a'),('ə','a'),('ʌ','a'),('æ','a'),('ɑː','a'),('ɑ','a'),('ɔː','o'),('ɔ','o'),('ʊ','u'),('ᵻ','i'),('ɪ','i'),('ː',''),('ð','d'),('θ','t'),('z','s'),('ʒ','ʒ'),('ɹ','ɾ')]
+def accent(p):
+    for a,b in ACCENT:p=p.replace(a,b)
+    return p
+# mostly a Spanish-trained voice, for the even rhythm and crisp consonants, warmed with an American one
+def voice(mix):return sum(k.get_voice_style(n)*w for n,w in mix.items())
+VOICE={'em_alex':.65,'am_fenrir':.35};SPEED=1.08
+def phonemes(t):
+    ph=''
     for part in re.split(r'(\{\w+\})',t):
-        if part.startswith('{'):ph=ph.rstrip()+' '+PH[part[1:-1]] if ph else PH[part[1:-1]]
+        if part.startswith('{'):ph=ph.rstrip()+' '+PH[part[1:-1]]
         elif part.strip():
             p=k.tokenizer.phonemize(part,'en-us') if re.search(r'\w',part) else part.strip()
             ph+=p if not re.search(r'\w',part) or part[0] in ',.!?' else ' '+p
-    a,_=k.create(ph.strip(),voice='am_fenrir',speed=1.12,is_phonemes=True)
+    return accent(ph.strip())
+def say(t,mix=VOICE,speed=SPEED):
+    a,_=k.create(phonemes(t),voice=voice(mix),speed=speed,is_phonemes=True)
     w=np.where(np.abs(a)>.012)[0];a=a[max(0,w[0]-480):w[-1]+1200]
-    rms=np.sqrt(np.mean(a**2));a=np.clip(a*min(.13/rms,.95/np.abs(a).max()),-1,1).astype(np.float32)
-    VO[i]=[round(pos,2),round(len(a)/SR,2)];out+=[a,np.zeros(6000,np.float32)];pos+=len(a)/SR+.25
-    print(i,VO[i][1],ph.strip())
-sf.write('voice.wav',np.concatenate(out),SR);json.dump(VO,open('vo.json','w'),separators=(',',':'))
+    rms=np.sqrt(np.mean(a**2));return np.clip(a*min(.13/rms,.95/np.abs(a).max()),-1,1).astype(np.float32)
+SR=24000
+def main():
+    out=[np.zeros(6000,np.float32)];pos=.25;VO={}
+    for ln in L.split('\n'):
+        i,t=ln.split('|');a=say(t);VO[i]=[round(pos,2),round(len(a)/SR,2)];out+=[a,np.zeros(6000,np.float32)];pos+=len(a)/SR+.25
+    sf.write('voice.wav',np.concatenate(out),SR);json.dump(VO,open('vo.json','w'),separators=(',',':'))
+if __name__=='__main__':main()
